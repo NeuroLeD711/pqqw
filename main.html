@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Главная страница</title>
+</head>
+<body>
+    <h2>Главная страница</h2>
+    <div style="margin-bottom: 10px;">Вы вошли как: <strong id="usernameDisplay"></strong></div>
+    <div id="currentTime"></div>
+    <div id="secretMessage" style="display: none; border: 1px solid black; padding: 10px; margin: 10px 0;">
+        <strong>Секретное сообщение:</strong>
+        <span id="messageText"></span>
+    </div>
+    <div id="countdown" style="margin: 10px 0;"></div>
+    <button onclick="logout()">Выйти</button>
+
+    <script src="back.js"></script>
+    <script>
+        const userData = JSON.parse(localStorage.getItem('userData'));
+        
+        function displayUsername() {
+            if (userData && userData.username) {
+                document.getElementById('usernameDisplay').textContent = userData.username;
+            }
+        }
+
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = 'Время: ' + now.toLocaleTimeString();
+        }
+        
+        async function checkSecretMessageTime() {
+            const result = await checkSecretMessage();
+            if (result && result.success) {
+                if (result.isAvailable) {
+                    document.getElementById('secretMessage').style.display = 'block';
+                    document.getElementById('messageText').textContent = result.message;
+                    document.getElementById('countdown').textContent = 'Сообщение активно!';
+                } 
+                
+                else {
+                    document.getElementById('secretMessage').style.display = 'none';
+                    const timeResult = await getSecretTime();
+                    
+                    if (timeResult && timeResult.success) {
+                        const timeUntil = calculateTimeUntilSecret(timeResult.secretTime);
+                        
+                        if (timeUntil > 0) {
+                            document.getElementById('countdown').textContent = 
+                                `Сообщение будет доступно через ${timeUntil} минут`;
+                        } 
+                        
+                        else {
+                            document.getElementById('countdown').textContent = 
+                                'Время сообщения истекло, ждите следующего дня';
+                        }
+                    }
+                }
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('userData');
+            document.cookie = "authToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            window.location.href = 'index.html';
+        }
+        
+        // Инициализация
+        setInterval(updateTime, 1000);
+        updateTime();
+        displayUsername();
+        scheduleSecretCheck();
+        startPeriodicCheck();
+    </script>
+</body>
+</html>

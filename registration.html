@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Регистрация</title>
+</head>
+<body>
+    <h2>Регистрация</h2>
+    <form id="regForm">
+        <div>
+            <label>Логин:</label>
+            <input type="text" id="username" required>
+        </div>
+        <div>
+            <label>Пароль:</label>
+            <input type="password" id="password" required>
+        </div>
+        <div>
+            <label>Повторите пароль:</label>
+            <input type="password" id="confirmPassword" required>
+        </div>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <script src="back.js"></script>
+    <script>
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Пароли не совпадают!');
+                return;
+            }
+            
+            registerUser(username, password);
+        });
+    </script>
+</body>
+</html>

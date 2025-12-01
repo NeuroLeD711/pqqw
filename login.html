@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход в систему</title>
+</head>
+<body>
+    <h2>Вход в систему</h2>
+    <form id="loginForm">
+        <div>
+            <label>Логин:</label>
+            <input type="text" id="username" required>
+        </div>
+        <div>
+            <label>Пароль:</label>
+            <input type="password" id="password" required>
+        </div>
+        <button type="submit">Войти</button>
+    </form>
+    <p><a href="registration.html">Зарегистрироваться</a></p>
+
+    <script src="back.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            loginUser(username, password);
+        });
+    </script>
+</body>
+</html>
